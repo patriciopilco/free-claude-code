@@ -11,6 +11,8 @@ from typing import Literal
 
 TransportType = Literal["openai_chat", "anthropic_messages"]
 
+# Google Gemini OpenAI-compatible endpoint
+GOOGLE_DEFAULT_BASE = "https://generativelanguage.googleapis.com/v1beta/openai/"
 # Default upstream base URLs (also re-exported via :mod:`providers.defaults`)
 NVIDIA_NIM_DEFAULT_BASE = "https://integrate.api.nvidia.com/v1"
 # DeepSeek Anthropic-compatible Messages API (not OpenAI ``/v1`` chat completions).
@@ -40,6 +42,15 @@ class ProviderDescriptor:
 
 
 PROVIDER_CATALOG: dict[str, ProviderDescriptor] = {
+    "google": ProviderDescriptor(
+        provider_id="google",
+        transport_type="openai_chat", # Google usa el formato OpenAI para compatibilidad
+        credential_env="GOOGLE_API_KEY",
+        credential_url="https://aistudio.google.com/app/apikey",
+        credential_attr="google_api_key",
+        default_base_url=GOOGLE_DEFAULT_BASE,
+        capabilities=("chat", "streaming", "tools", "thinking", "rate_limit"),
+    ),
     "nvidia_nim": ProviderDescriptor(
         provider_id="nvidia_nim",
         transport_type="openai_chat",

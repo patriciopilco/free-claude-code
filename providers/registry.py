@@ -68,7 +68,13 @@ def _create_ollama(config: ProviderConfig, _settings: Settings) -> BaseProvider:
     return OllamaProvider(config)
 
 
+def _create_google_gemini(config: ProviderConfig, _settings: Settings) -> BaseProvider:
+    from providers.google import GoogleGeminiProvider
+    return GoogleGeminiProvider(config)
+
+
 PROVIDER_FACTORIES: dict[str, ProviderFactory] = {
+    "google": _create_google_gemini,
     "nvidia_nim": _create_nvidia_nim,
     "open_router": _create_open_router,
     "deepseek": _create_deepseek,

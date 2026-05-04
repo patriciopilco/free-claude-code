@@ -106,6 +106,9 @@ def _removed_env_var_message(model_config: Mapping[str, Any]) -> str | None:
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
 
+    # ==================== Google Gemini Config ====================
+    google_api_key: str = Field(default="", validation_alias="GOOGLE_API_KEY")
+
     # ==================== OpenRouter Config ====================
     open_router_api_key: str = Field(default="", validation_alias="OPENROUTER_API_KEY")
 
@@ -148,7 +151,8 @@ class Settings(BaseSettings):
     # ==================== Model ====================
     # All Claude model requests are mapped to this single model (fallback)
     # Format: provider_type/model/name
-    model: str = "nvidia_nim/z-ai/glm4.7"
+    # model: str = "nvidia_nim/z-ai/glm4.7"
+    model: str = "google/gemini-2.0-flash"
 
     # Per-model overrides (optional, falls back to MODEL)
     # Each can use a different provider

@@ -1,4 +1,4 @@
-"""Tests for config/settings.py and config/nim.py"""
+"""Tests for config/ and config/nim.py"""
 
 import pytest
 from pydantic import ValidationError
